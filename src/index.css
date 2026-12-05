@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --team-primary: #00D2BE;
+  --team-secondary: #C8CCCE;
+  --team-accent: #5CF2E3;
+  --team-glow: rgba(0, 210, 190, 0.18);
+  --team-badge-bg: rgba(0, 210, 190, 0.12);
+  --track-grid-line: rgba(255, 255, 255, 0.032);
+  --track-grid-major: rgba(255, 255, 255, 0.056);
+  --track-ambient: rgba(34, 197, 94, 0.07);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #07090d;
+  color: #f1f5f9;
+  letter-spacing: 0.01em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision dark telemetry coordinate grid behind floating carbon-glass panels */
+.telemetry-grid-canvas {
+  background-color: #07090d;
+  background-image:
+    linear-gradient(to right, var(--track-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--track-grid-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--track-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--track-grid-major) 1px, transparent 1px);
+  background-size:
+    28px 28px,
+    28px 28px,
+    112px 112px,
+    112px 112px;
+  background-position: top center;
+}
+
+/* Subtle track-status surface contrast calibration while keeping constructor livery dominant */
+[data-track-status="night"] .telemetry-card-surface {
+  background:
+    linear-gradient(165deg, rgba(16, 20, 30, 0.93) 0%, rgba(8, 11, 18, 0.97) 58%, rgba(5, 7, 12, 0.99) 100%);
+}
+
+[data-track-status="wet"] .telemetry-card-surface {
+  background:
+    linear-gradient(165deg, rgba(20, 29, 44, 0.9) 0%, rgba(11, 17, 27, 0.94) 55%, rgba(8, 12, 20, 0.97) 100%);
+}
+
+[data-track-status="yellow"] .telemetry-card-surface {
+  background:
+    linear-gradient(165deg, rgba(28, 28, 36, 0.9) 0%, rgba(15, 17, 24, 0.94) 55%, rgba(10, 12, 18, 0.97) 100%);
+}
+
+/* Elevated carbon-glass surface & multi-layered floating shadow */
+.telemetry-card-surface {
+  background:
+    linear-gradient(165deg, rgba(24, 30, 42, 0.88) 0%, rgba(13, 17, 25, 0.92) 55%, rgba(9, 12, 18, 0.96) 100%);
+  box-shadow:
+    0 24px 48px -20px rgba(0, 0, 0, 0.85),
+    0 10px 22px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+  will-change: transform;
+}
+
+/* Pointer-following border spotlight ring (1px masked edge glow) */
+.telemetry-border-spotlight {
+  padding: 1px;
+  background: radial-gradient(
+    240px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    var(--team-primary) 0%,
+    color-mix(in srgb, var(--team-primary) 35%, transparent) 42%,
+    transparent 74%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Localized circular X-Ray lens mask driven by --mouse-x / --mouse-y */
+.telemetry-xray-mask {
+  -webkit-mask-image: radial-gradient(
+    circle 152px at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.96) 62%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 152px at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.96) 62%,
+    transparent 100%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes radioWaveformPulse {
+  0%,
+  100% {
+    transform: scaleY(0.26);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.radio-wave-bar {
+  transform-origin: center bottom;
+  animation: radioWaveformPulse 900ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+/* Procedural fine 2x2 carbon-fiber weave revealed strictly inside a 180px cursor spotlight */
+.telemetry-carbon-weave {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.55) 0px,
+      rgba(0, 0, 0, 0.55) 2px,
+      rgba(255, 255, 255, 0.035) 2px,
+      rgba(255, 255, 255, 0.035) 5px
+    );
+  background-size: 7px 7px;
+  -webkit-mask-image: radial-gradient(
+    circle 180px at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.65) 48%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 180px at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.65) 48%,
+    transparent 100%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Metallic F1 paint micro-flake floodlight glint inside tight 180px cursor cone */
+.telemetry-micro-flake {
+  background-image:
+    radial-gradient(circle 0.85px at 3px 4px, rgba(255, 255, 255, 0.52) 0%, transparent 100%),
+    radial-gradient(circle 0.9px at 11px 9px, var(--team-primary) 0%, transparent 100%),
+    radial-gradient(circle 0.8px at 17px 3px, var(--team-accent) 0%, transparent 100%),
+    radial-gradient(circle 0.75px at 7px 16px, rgba(255, 255, 255, 0.38) 0%, transparent 100%);
+  background-size: 19px 19px, 23px 23px, 29px 29px, 17px 17px;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(
+    circle 180px at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.45) 52%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 180px at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.45) 52%,
+    transparent 100%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Anamorphic 260ms Helmet Visor Tear-Off diagonal peel animation */
+@keyframes visorTearOffClip {
+  0% {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    opacity: 0.92;
+  }
+  70% {
+    opacity: 0.75;
+  }
+  100% {
+    clip-path: polygon(100% 100%, 100% 100%, 100% 100%, 100% 100%);
+    opacity: 0;
+  }
+}
+
+@keyframes visorSpecularSweep {
+  0% {
+    transform: translate3d(-75%, -75%, 0) rotate(-35deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(75%, 75%, 0) rotate(-35deg);
+    opacity: 0;
+  }
+}
+
+.visor-tearoff-film {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--team-primary) 16%, rgba(8, 12, 20, 0.34)) 0%,
+    rgba(10, 14, 24, 0.22) 55%,
+    color-mix(in srgb, var(--team-secondary) 12%, rgba(8, 12, 20, 0.14)) 100%
+  );
+  backdrop-filter: blur(2px) saturate(1.15);
+  animation: visorTearOffClip 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: clip-path, opacity;
+}
+
+.visor-tearoff-edge::after {
+  content: "";
+  position: absolute;
+  left: -40%;
+  top: 48%;
+  width: 180%;
+  height: 16px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--team-primary) 45%, transparent) 30%,
+    rgba(255, 255, 255, 0.9) 50%,
+    color-mix(in srgb, var(--team-accent) 45%, transparent) 70%,
+    transparent 100%
+  );
+  filter: blur(0.6px);
+  animation: visorSpecularSweep 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Streamlined root scrollbar so right-edge Carbon-Ceramic Thermal Rail acts as primary visual rail */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.18) transparent;
+}
+
+@media (min-width: 640px) {
+  html::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+  }
+
+  html {
+    scrollbar-width: none;
+  }
+}
+
+.team-transition {
+  transition:
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dock-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.dock-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dock-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .team-transition,
+  .telemetry-border-spotlight,
+  .telemetry-xray-mask,
+  .telemetry-carbon-weave,
+  .telemetry-micro-flake {
+    transition: none;
+  }
+
+  .telemetry-card-surface {
+    will-change: auto;
+  }
+
+  .radio-wave-bar {
+    animation: none;
+    transform: scaleY(0.55);
+  }
+
+  .visor-tearoff-film,
+  .visor-tearoff-edge::after {
+    animation: none;
+    display: none;
+  }
+}

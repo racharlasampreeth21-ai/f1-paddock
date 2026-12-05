@@ -1,0 +1,6 @@
+{
+  "name": "F1 Paddock Command",
+  "description": "Dynamic Formula 1 team and season dashboard covering the 2026 grid, driver telemetry, 5-season constructor history, and 2027 technical outlook.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
